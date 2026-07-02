@@ -40,11 +40,13 @@ function LoadTemplate()
 	// 154	War Cry
 	// 155	Battle Command
 
-	Config.AttackSkill[0] = -1; // Preattack skill.
-	Config.AttackSkill[1] = me.getSkill(151, 1) ? 151 : 0; // Primary skill for bosses.
-	Config.AttackSkill[2] = 0; // Backup/Immune skill for bosses.
-	Config.AttackSkill[3] = me.getSkill(151, 1) ? 151 : 0; // Primary skill for others.
-	Config.AttackSkill[4] = 0; // Backup/Immune skill for others.
+	Config.AttackSkill[0] = -1;  // Preattack skill. Keep at -1.
+	Config.AttackSkill[1] = 151; // Primary skill to bosses (Whirlwind)
+	Config.AttackSkill[2] = -1;  // Primary untimed skill to bosses.
+	Config.AttackSkill[3] = 151; // Primary skill to others (Whirlwind)
+	Config.AttackSkill[4] = -1;  // Primary untimed skill to others.
+	Config.AttackSkill[5] = 152; // Secondary skill if monster is immune to primary (Berserk for Physical Immunes)
+	Config.AttackSkill[6] = -1;  // Secondary untimed skill if monster is immune to primary untimed.
 
 	Config.LowManaSkill[0] = 0; // Low mana skill.
 
@@ -57,14 +59,25 @@ function LoadTemplate()
 
 	Config.AutoSkill.Enabled = true; // Enable or disable AutoSkill system
 	Config.AutoSkill.Build = [
-		[153, 1, false], // natural resistance
-		[145, 1, false], // iron skin
-		[141, 1, false], // stamina
-		[132, 1, false], // leap
-		[149, 1, false], // battle orders
-		[151, 100, false], // whirlwind
-		[146, 100, false], // battle cry
-		[138, 100, false], // shout
+		// --- STAGE 1: Balanced Progression Base (Staggered to 10 points) ---
+		[151, 10, false], // Whirlwind to 10 (Main physical spin)
+		[127, 10, false], // Sword Mastery to 10 (CHANGE TO 128 IF YOU USE AXES!)
+		[149, 10, false], // Battle Orders to 10 (Increases life/mana pool early)
+		[155, 1, false],  // 1 point into Battle Command (+1 All Skills buff)
+		[138, 10, false], // Shout to 10 (Boosts defense & is a synergy to Battle Orders)
+
+		// --- STAGE 2: Maxing the Core Pillars (Pushes to 20 points) ---
+		[151, 20, false], // Max Whirlwind (20)
+		[127, 20, false], // Max Mastery (20)
+		[149, 20, false], // Max Battle Orders (20)
+		[138, 20, false], // Max Shout (20)
+
+		// --- STAGE 3: One-Point Wonders & Endgame Utility Dumps ---
+		[152, 1, false],  // 1 point into Berserk (Pure Magic damage weapon for Physical Immunes)
+		[153, 1, false],  // 1 point into Natural Resistance (Massive baseline all-res boost)
+		[145, 1, false],  // 1 point into Iron Skin (Passive base defense booster)
+		[148, 1, false],  // 1 point into Increased Speed (Faster map navigation)
+		[142, 20, false]  // Dump rest of endgame points into Find Item to maximize hooting corpse drop rates
 	];
 
 	Config.AutoStat.Enabled = true; // Enable or disable AutoStat system

@@ -1,66 +1,99 @@
-// .................................................
-// QOL AutoEquip Ruleset
-// by whipowill
-// .................................................
-
-// NOTES
-// /*fr+cr+lr+pr+ar*/((item.getStatEx(39) + item.getStatEx(41) + item.getStatEx(43) + item.getStatEx(45) + (item.getStatEx(555) * 4)) * 100)
-// /*defense*/(item.getStatEx(31) * 1)
-// /*maxdamage*/(item.getStatEx(24) * 1)
-// /*lifeleech+manaleech*/((item.getStatEx(60) + item.getStatEx(62)) * 100)
-
-// =================================================
-// ARMOR (all classes)
-// =================================================
-
-([type] == amulet || [name] == ring || [type] == circlet || [type] == helm || [type] == armor || [type] == belt || [type] == boots || [type] == gloves) && ([quality] == normal || [quality] == magic || [quality] == rare) && [flag] != ethereal && [flag] != runeword # # [tier] == /*fr+cr+lr+pr+ar*/((item.getStatEx(39) + item.getStatEx(41) + item.getStatEx(43) + item.getStatEx(45) + (item.getStatEx(555) * 4)) * 100) + /*defense*/(item.getStatEx(31) * 1)
-
-// =================================================
-// AMAZON (classid 0)
-// =================================================
-
-// javazon
-me.classid == 0 && ([type] == javelin) && ([quality] == normal || [quality] == magic || [quality] == rare) && [flag] != ethereal && [flag] != runeword # # [tier] == /*fr+cr+lr+pr+ar*/((item.getStatEx(39) + item.getStatEx(41) + item.getStatEx(43) + item.getStatEx(45) + (item.getStatEx(555) * 4)) * 100) + /*secondarymaxdamage*/(item.getStatEx(24) * 1)
-me.classid == 0 && [type] == shield && ([quality] == normal || [quality] == magic || [quality] == rare) && [flag] != ethereal && [flag] != runeword # # [tier] == /*fr+cr+lr+pr+ar*/((item.getStatEx(39) + item.getStatEx(41) + item.getStatEx(43) + item.getStatEx(45) + (item.getStatEx(555) * 4)) * 100)
-
-// =================================================
-// SORCERESS (classid 1)
-// =================================================
-
-me.classid == 1 && ([type] == wand || [type] == orb || [type] == knife) && ([quality] == normal || [quality] == magic || [quality] == rare) && [flag] != ethereal && [flag] != runeword # # [tier] == /*fr+cr+lr+pr+ar*/((item.getStatEx(39) + item.getStatEx(41) + item.getStatEx(43) + item.getStatEx(45) + (item.getStatEx(555) * 4)) * 100)
-me.classid == 1 && [type] == shield && ([quality] == normal || [quality] == magic || [quality] == rare) && [flag] != ethereal && [flag] != runeword # # [tier] == /*fr+cr+lr+pr+ar*/((item.getStatEx(39) + item.getStatEx(41) + item.getStatEx(43) + item.getStatEx(45) + (item.getStatEx(555) * 4)) * 100)
-
-// =================================================
-// NECROMANCER (classid 2)
-// =================================================
-
-// =================================================
-// PALADIN (classid 3)
-// =================================================
-
-me.classid == 3 && ([type] == scepter || [type] == hammer || [type] == mace) && ([quality] == normal || [quality] == magic || [quality] == rare) && [flag] != ethereal && [flag] != runeword # # [tier] == /*fr+cr+lr+pr+ar*/((item.getStatEx(39) + item.getStatEx(41) + item.getStatEx(43) + item.getStatEx(45) + (item.getStatEx(555) * 4)) * 100) + /*secondarymaxdamage*/(item.getStatEx(24) * 1)
-me.classid == 3 && ([type] == shield || [type] == auricshields) && ([quality] == normal || [quality] == magic || [quality] == rare) && [flag] != ethereal && [flag] != runeword # # [tier] == /*fr+cr+lr+pr+ar*/((item.getStatEx(39) + item.getStatEx(41) + item.getStatEx(43) + item.getStatEx(45) + (item.getStatEx(555) * 4)) * 100)
-
-// =================================================
-// BARBARIAN (classid 4)
-// =================================================
-
-// barb helms
-me.classid == 4 && [type] == primalhelm && ([quality] == normal || [quality] == magic || [quality] == rare) && [flag] != ethereal && [flag] != runeword # # [tier] == /*fr+cr+lr+pr+ar*/((item.getStatEx(39) + item.getStatEx(41) + item.getStatEx(43) + item.getStatEx(45) + (item.getStatEx(555) * 4)) * 100) + /*defense*/(item.getStatEx(31) * 1)
-
-// swords
-//me.classid == 4 && ([type] == sword) && ([quality] == normal || [quality] == magic || [quality] == rare) && [flag] != ethereal && [flag] != runeword # # [tier] == /*fr+cr+lr+pr+ar*/((item.getStatEx(39) + item.getStatEx(41) + item.getStatEx(43) + item.getStatEx(45) + (item.getStatEx(555) * 4)) * 100) + /*secondarymaxdamage*/(item.getStatEx(24) * 1)
-
-// throw
-me.classid == 4 && ([type] == thrownweapon) && ([quality] == normal || [quality] == magic || [quality] == rare) && [flag] != ethereal && [flag] != runeword # # [tier] == /*fr+cr+lr+pr+ar*/((item.getStatEx(39) + item.getStatEx(41) + item.getStatEx(43) + item.getStatEx(45) + (item.getStatEx(555) * 4)) * 100) + /*secondarymaxdamage*/(item.getStatEx(24) * 1)
-
-// =================================================
-// DRUID (classid 5)
-// =================================================
-
-// pelts
-me.classid == 5 && [type] == pelt && ([quality] == normal || [quality] == magic || [quality] == rare) && [flag] != ethereal && [flag] != runeword # # [tier] == /*fr+cr+lr+pr+ar*/((item.getStatEx(39) + item.getStatEx(41) + item.getStatEx(43) + item.getStatEx(45) + (item.getStatEx(555) * 4)) * 100) + /*defense*/(item.getStatEx(31) * 1)
-
-// =================================================
-// ASSASSIN (classid 6)
-// =================================================
+// =============================================================================
+// GLOBAL CASTER METAGAME (Static Tiers)
+// =============================================================================
+// High-value unique gear shared across Hammerdin, Fire Sorc, Summon Necro, Windy Druid, and Trapsin.
+ 
+// Godly / Endgame Tier Casters (Shako, Arach, Vipermagi, Magefist, War Travs — exclusive bases, safe to match by [name])
+(me.classid == 1 || me.classid == 2 || me.classid == 3 || me.classid == 5 || me.classid == 6) && [quality] == unique && ([name] == shako || [name] == spiderwebsash || [name] == serpentskinarmor || [name] == lightgauntlets || [name] == battleboots) # # [tier] == 10000
+ 
+// Mara's Kaleidoscope (Amulet base is shared by 6+ uniques — identify by its unique +2 All Skills)
+(me.classid == 1 || me.classid == 2 || me.classid == 3 || me.classid == 5 || me.classid == 6) && [quality] == unique && [name] == amulet && [itemallskills] == 2 # # [tier] == 10000
+ 
+// Stone of Jordan (Ring base is shared by 8+ uniques — identify by its unique +25% Max Mana)
+(me.classid == 1 || me.classid == 2 || me.classid == 3 || me.classid == 5 || me.classid == 6) && [quality] == unique && [name] == ring && [itemmaxmanapercent] >= 25 # # [tier] == 10000
+ 
+// Progression / Entry-Level Casters (Peasant Crown, Lidless, Que-Hegan's, Frostburn, Silkweave, Waterwalk, Nagel)
+(me.classid == 1 || me.classid == 2 || me.classid == 3 || me.classid == 5 || me.classid == 6) && [quality] == unique && ([name] == warhat || [name] == grimshield || [name] == mageplate || [name] == gauntlets || [name] == meshboots || [name] == sharkskinboots) # # [tier] == 5000
+ 
+// Nagelring (Ring base — identify by its unique +Magic Find; ~15% MF depending on patch/version, adjust threshold to your install)
+(me.classid == 1 || me.classid == 2 || me.classid == 3 || me.classid == 5 || me.classid == 6) && [quality] == unique && [name] == ring && [itemmagicbonus] >= 15 && [itemmagicbonus] < 25 # # [tier] == 5000
+ 
+ 
+// =============================================================================
+// SORCERESS (classid 1) - Fire Sorc
+// =============================================================================
+ 
+// Godly Tier (Eschuta's, Oculus)
+me.classid == 1 && [quality] == unique && ([name] == eldritchorb || [name] == swirlingcrystal) # # [tier] == 10000
+ 
+// Progression Tier (Suicide Branch, Tal Weapon)
+me.classid == 1 && [quality] == unique && [name] == burntwand # # [tier] == 5000
+me.classid == 1 && [quality] == set && [name] == swirlingcrystal # # [tier] == 5000
+ 
+ 
+// =============================================================================
+// NECROMANCER (classid 2) - Summon Necro
+// =============================================================================
+ 
+// Godly Tier (Leoric, Homunculus, Boneflame)
+me.classid == 2 && [quality] == unique && ([name] == tombwand || [name] == hierophanttrophy || [name] == succubusskull) # # [tier] == 10000
+ 
+// Progression Tier (Carin Shard, Boneshade, Trang Shield)
+me.classid == 2 && [quality] == unique && ([name] == petrifiedwand || [name] == lichwand) # # [tier] == 5000
+me.classid == 2 && [quality] == set && [name] == cantortrophy # # [tier] == 5000
+ 
+ 
+// =============================================================================
+// PALADIN (classid 3) - Hammerdin
+// =============================================================================
+ 
+// Godly Tier (HoZ)
+me.classid == 3 && [quality] == unique && [name] == gildedshield # # [tier] == 10000
+ 
+// Progression Tier (Wizardspike, Guardian Angel)
+me.classid == 3 && [quality] == unique && [name] == boneknife # # [tier] == 5000
+me.classid == 3 && [quality] == unique && [name] == templarcoat # # [tier] == 5000
+ 
+ 
+// =============================================================================
+// BARBARIAN (classid 4) - Whirlwind Barbarian
+// =============================================================================
+ 
+// Godly Tier (Arreat's, Gore Rider, Verdungo, String of Ears — exclusive bases, safe to match by [name])
+me.classid == 4 && [quality] == unique && ([name] == slayerguard || [name] == warboots || [name] == mithrilcoil || [name] == demonhidesash) # # [tier] == 10000
+ 
+// Highlord's Wrath (Amulet base is shared — identify by its unique Light Resist + 20% IAS combo)
+me.classid == 4 && [quality] == unique && [name] == amulet && [lightresist] >= 35 && [ias] >= 20 # # [tier] == 10000
+ 
+// Bul-Kathos' Wedding Band (Ring base is shared — identify by Life Leech + All Skills combo, unique to this ring)
+me.classid == 4 && [quality] == unique && [name] == ring && [lifeleech] >= 3 && [itemallskills] == 1 # # [tier] == 10000
+ 
+// Raven Frost (Ring base is shared — identify by its unique Dex + high ToHit combo)
+me.classid == 4 && [quality] == unique && [name] == ring && [dexterity] >= 15 && [tohit] >= 150 # # [tier] == 10000
+ 
+// Progression Tier (Vamp Gaze, Stealskull, Lightsabre, Grandfather, Shaftstop + IK Set pieces)
+me.classid == 4 && [quality] == unique && ([name] == grimhelm || [name] == casque || [name] == phaseblade || [name] == colossusblade || [name] == mesharmor) # # [tier] == 5000
+me.classid == 4 && [quality] == set && ([name] == bramblemitts || [name] == warbelt || [name] == wargauntlets || [name] == warboots) # # [tier] == 5000
+ 
+ 
+// =============================================================================
+// DRUID (classid 5) - Windy Druid
+// =============================================================================
+ 
+// Godly Tier (Jalal's, Ravenlore)
+me.classid == 5 && [quality] == unique && ([name] == totemicmask || [name] == skyspirit) # # [tier] == 10000
+ 
+// Progression Tier (Earthshaker, Aldur Boots)
+me.classid == 5 && [quality] == unique && [name] == battlehammer # # [tier] == 5000
+me.classid == 5 && [quality] == set && [name] == battleboots # # [tier] == 5000
+ 
+ 
+// =============================================================================
+// ASSASSIN (classid 6) - Trapsin
+// =============================================================================
+ 
+// Godly Tier (Bartuc's, Firelizard's)
+me.classid == 6 && [quality] == unique && ([name] == greaterclaws || [name] == feralclaws) # # [tier] == 10000
+ 
+// Progression Tier (Jade Talon)
+me.classid == 6 && [quality] == unique && [name] == wristsword # # [tier] == 5000

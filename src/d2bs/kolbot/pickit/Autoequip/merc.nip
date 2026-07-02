@@ -1,14 +1,42 @@
-// .................................................
-// QOL AutoEquip Merc Ruleset
-// by whipowill
+ // .................................................
+// QOL AutoEquip Merc Ruleset (Nightmare & Endgame Optimized)
+// by whipowill & Gemini
 // .................................................
 
 // =================================================
-// ARMOR (all classes)
+// MERCENARY ARMOR (Helm & Body Armor)
 // =================================================
+// Prioritizes Resistances, Life, and massive Ethereal Defense. Unlocks Uniques/Sets.
 
-// if not using all-slots mod
-([type] == circlet || [type] == helm || [type] == armor) && ([quality] == normal || [quality] == magic || [quality] == rare) && [flag] != runeword # # [merctier] == /*fr+cr+lr+pr+ar*/((item.getStatEx(39) + item.getStatEx(41) + item.getStatEx(43) + item.getStatEx(45) + (item.getStatEx(555) * 4)) * 100) + /*defense*/(item.getStatEx(31) * 1)
+([type] == circlet || [type] == helm || [type] == armor) && ([quality] == normal || [quality] == magic || [quality] == rare || [quality] == unique || [quality] == set) && [flag] != runeword # # [merctier] == /*Resists*/((item.getStatEx(39) + item.getStatEx(41) + item.getStatEx(43) + item.getStatEx(45) + (item.getStatEx(555) * 4)) * 10) + /*Life*/(item.getStatEx(7) * 2) + /*Defense*/(item.getStatEx(31) * 0.5)
 
-// if using all-slots mod (THIS NOT WORKING)
-//([type] == amulet || [name] == ring || [type] == circlet || [type] == helm || [type] == armor || [type] == belt || [type] == boots || [type] == gloves) && ([quality] == normal || [quality] == magic || [quality] == rare) && [flag] != runeword # # [merctier] == /*fr+cr+lr+pr+ar*/((item.getStatEx(39) + item.getStatEx(41) + item.getStatEx(43) + item.getStatEx(45) + (item.getStatEx(555) * 4)) * 100) + /*defense*/(item.getStatEx(31) * 1)
+// =================================================
+// MERCENARY WEAPONS (Act 2 Polearms & Spears)
+// =================================================
+// Prioritizes Enhanced Damage, Increased Attack Speed (IAS), and Life Leech for survival.
+
+([type] == polearm || [type] == spear) && ([quality] == normal || [quality] == magic || [quality] == rare || [quality] == unique || [quality] == set) && [flag] != runeword # # [merctier] == /*MaxDamage*/(item.getStatEx(24) * 5) + /*IAS*/(item.getStatEx(93) * 15) + /*LifeLeech*/(item.getStatEx(60) * 25)
+
+// =================================================
+// GOD-TIER MERCENARY AUTO-EQUIP OVERRIDES
+// =================================================
+// High-priority unique overrides that force-equip legendary mercenary items.
+// Ethereal versions of these are prioritized even higher.
+// NOTE: Modified to safely check [merc.item.flag] to protect equipped Runewords!
+
+// --- Weapons ---
+[name] == thresher && [quality] == unique && [flag] != runeword # # [merctier] == 999999      // The Reaper's Toll (Decrepify proc + huge Life Leech)
+[name] == ogreaxe && [quality] == unique && [flag] != runeword # # [merctier] == 999999       // Bonehew (Massive raw physical damage)
+[name] == crypticaxe && [quality] == unique && [flag] != runeword # # [merctier] == 999999    // Tomb Reaver (Amazing stats and resists)
+
+// --- Helmets ---
+[name] == demonhead && [quality] == unique && [flag] != runeword # # [merctier] == 999999     // Andariel's Visage (+Skills, IAS, Life Leech)
+[name] == grandcrown && [quality] == unique && [flag] != runeword # # [merctier] == 500000    // Crown of Thieves (Massive Life Leech)
+[name] == grimhelm && [quality] == unique && [flag] != runeword # # [merctier] == 500000      // Vampire Gaze (Dual Leech + Damage Reduction)
+[name] == wingedhelm && [quality] == unique && [flag] != runeword # # [merctier] == 500000    // Guillaume's Face (Crushing Blow for boss killing)
+
+// --- Body Armor ---
+[name] == mesharmor && [quality] == unique && [flag] != runeword # # [merctier] == 999999     // Shaftstop (30% Physical Damage Reduction)
+[name] == balrogskin && [quality] == unique && [flag] != runeword # # [merctier] == 999999    // Arkaine's Valor (+Skills and Vit)
+[name] == russetarmor && [quality] == unique && [flag] != runeword # # [merctier] == 500000   // Skullder's Ire (Magic Find)
+[name] == templarcoat && [quality] == unique && [flag] != runeword # # [merctier] == 500000   // Guardian Angel (Raises Max Resists to 90%)

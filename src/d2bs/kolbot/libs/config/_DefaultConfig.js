@@ -7,8 +7,8 @@ function LoadDefaultConfig()
 	/////////////////////////////////////////////////
 	Scripts.Follower = true; // Script that follows a manually played leader around like a merc. For a list of commands, see Follower.js
 	Config.PublicMode = 2; // 1 = invite and accept, 2 = accept only, 3 = invite only, 0 = disable
-	Config.Leader = "Reform"; // Leader's ingame character name. Leave blank to try auto-detection (works in AutoBaal, Wakka, MFHelper)
-	Config.LeaderOptions = ["Reform", "Vanity", "Meir", "Barabas", "Judah", "Xena"]; // list of names that can be leader
+	Config.Leader = "Zeusss"; // Leader's ingame character name. Leave blank to try auto-detection (works in AutoBaal, Wakka, MFHelper)
+	Config.LeaderOptions = ["Marry", "Zeusss", "Barabas", "Judah", "Xena"]; // list of names that can be leader
 	Config.QuitList = [""]; // List of character names to quit with. Example: Config.QuitList = ["MySorc", "MyDin"];
 	Config.QuitListMode = 0; // 0 = use character names; 1 = use profile names (all profiles must run on the same computer).
 	Config.DarkQuotes = true; // use dark quotes
@@ -50,7 +50,7 @@ function LoadDefaultConfig()
 	// INVENTORY
 	/////////////////////////////////////////////////
 
-	Config.Inventory[0] = [0,0,0,0,0,1,1,1,1,1]; // if you don't leave any spots open, bots won't pickup quest items
+	Config.Inventory[0] = [0,0,0,0,0,0,0,0,0,0]; // if you don't leave any spots open, bots won't pickup quest items
 	Config.Inventory[1] = Config.Inventory[0];
 	Config.Inventory[2] = Config.Inventory[0];
 	Config.Inventory[3] = Config.Inventory[0];
@@ -87,10 +87,10 @@ function LoadDefaultConfig()
 	Config.ItemInfo = true; // Log stashed, skipped (due to no space) or sold items.
 	Config.ItemInfoQuality = []; // The quality of sold items to log. See NTItemAlias.dbl for values. Example: Config.ItemInfoQuality = [6, 7, 8];
 
-	Config.CainID.Enable = false; // Identify items at Cain
+	Config.CainID.Enable = true; // Identify items at Cain
 	Config.CainID.MinGold = 0; // Minimum gold (stash + character) to have in order to use Cain.
 	Config.CainID.MinUnids = 2; // Minimum number of unid items in order to use Cain.
-	Config.FieldID = false; // Identify items in the field instead of going to town.
+	Config.FieldID = true; // Identify items in the field instead of going to town.
 	Config.DroppedItemsAnnounce.Enable = true;	// Announce Dropped Items to in-game newbs
 	Config.DroppedItemsAnnounce.Quality = []; // Quality of item to announce. See NTItemAlias.dbl for values. Example: Config.DroppedItemsAnnounce.Quality = [6, 7, 8];
 
@@ -216,7 +216,7 @@ function LoadDefaultConfig()
 	/////////////////////////////////////////////////
 
 	// Gambling config
-	Config.Gamble = true;
+	Config.Gamble = false;
 	Config.GambleGoldStart = 1000000;
 	Config.GambleGoldStop = 500000;
 

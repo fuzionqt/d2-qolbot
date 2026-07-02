@@ -42,9 +42,9 @@ function LoadTemplate()
 
 	Config.AttackSkill[0] = -1; // Preattack skill.
 	Config.AttackSkill[1] = me.getSkill(97, 1) ? 97 : (me.getSkill(106, 1) ? 106 : 0); // Primary skill to bosses.
-	Config.AttackSkill[2] = me.getSkill(122, 1) ? 122 : 98; // Primary aura to bosses
+	Config.AttackSkill[2] = me.getSkill(122, 1) ? 123 : 98; // Primary aura to bosses
 	Config.AttackSkill[3] = me.getSkill(106, 1) ? 106 : 0; // Primary skill to others.
-	Config.AttackSkill[4] = me.getSkill(122, 1) ? 122 : 98; // Primary aura to others.
+	Config.AttackSkill[4] = me.getSkill(122, 1) ? 123 : 98; // Primary aura to others.
 	Config.AttackSkill[5] = 0; // Secondary skill if monster is immune to primary.
 	Config.AttackSkill[6] = -1; // Secondary aura.
 

@@ -77,7 +77,7 @@ function Follower() {
 		Town.move("portalspot");
 
 		// report
-		say("Ready.");
+		say("R");
 	}
 
 
@@ -724,7 +724,9 @@ function Follower() {
 
 	this.canWormhole = function ()
 	{
-		if (me.classid === 1 && me.getSkill(54, 1))
+		// 54 is the skill ID for Teleport. 
+		// Setting the second parameter to 1 allows it to count items providing the skill (like Enigma).
+		if (me.getSkill(54, 1))
 		{
 			return true;
 		}
@@ -739,6 +741,7 @@ function Follower() {
 		var is_portal = true;
 		switch (destination)
 		{
+
 			case "countess":
 				say("Opening portal to the Tower Cellar Level 5.");
 				Town.goToTown(1);
@@ -765,6 +768,31 @@ function Follower() {
 				Pather.useWaypoint(35);
 				Pather.moveToExit([36, 37], true);
 				break;
+			case "amulet":
+			case "viper":
+				// Waypoint ID 44 = Lost City (closest WP to Valley of Snakes)
+				if (!getWaypoint(44)) { say("I don't have Lost City WP!"); return false; }
+				
+				say("Opening portal to Claw Viper Temple Level 2.");
+				Town.goToTown(2);
+				Pather.useWaypoint(44);
+				// Path: Lost City (44) -> Valley of Snakes (45) -> Viper Temple Lvl 1 (61) -> Lvl 2 (74)
+				Pather.moveToExit([45, 61, 74], true);
+				break;
+			case "staff":
+			case "maggot":
+				// Waypoint ID 43 = Far Oasis
+				if (!getWaypoint(43)) { say("I don't have Far Oasis WP!"); return false; }
+				
+				say("Opening portal to Maggot Lair Level 3.");
+				Town.goToTown(2);
+				Pather.useWaypoint(43);
+				// Path: Far Oasis (43) -> Maggot Lair Lvl 1 (62) -> Lvl 2 (63) -> Lvl 3 (64)
+				Pather.moveToExit([62, 63, 64], true);
+				
+				// Optional: Move right next to the Staff chest asset (Preset ID 356)
+				Pather.moveToPreset(me.area, 2, 356, -3, -3);
+				break;
 			case "at": // ancient tunnels
 			case "tunnels":
 				say("Opening portal to the Ancient Tunnels.");
@@ -783,6 +811,51 @@ function Follower() {
 				Pather.useWaypoint(46);
 				Pather.moveToExit(getRoom().correcttomb, true);
 				Pather.moveToPreset(me.area, 2, 152, -11, 3);
+				break;
+			case "eye":
+			case "cavern":
+				// Waypoint ID 76 = Spider Forest
+				if (!getWaypoint(76)) { say("I don't have Spider Forest WP!"); return false; }
+				
+				say("Opening portal to the Spider Cavern.");
+				Town.goToTown(3);
+				Pather.useWaypoint(76);
+				// Path: Spider Forest (76) -> Spider Cavern (21)
+				// Note: Skipping Arachnid Lair (22) entirely
+				Pather.moveToExit(85, true);
+				
+				// Optional: Move right next to the Super Chest (Preset ID 407) holding the Eye
+				Pather.moveToPreset(me.area, 2, 407, -3, -3);
+				break;
+
+			case "brain":
+			case "dungeon":
+				// Waypoint ID 78 = Flayer Jungle
+				if (!getWaypoint(78)) { say("I don't have Flayer Jungle WP!"); return false; }
+				
+				say("Opening portal to Flayer Dungeon Level 3.");
+				Town.goToTown(3);
+				Pather.useWaypoint(78);
+				// Path: Flayer Jungle (78) -> Flayer Dungeon Lvl 1 (23) -> Lvl 2 (24) -> Lvl 3 (25)
+				Pather.moveToExit([88, 89, 91], true);
+				
+				// Optional: Move directly to the Super Chest (Preset ID 406) holding the Brain
+				Pather.moveToPreset(me.area, 2, 406, -3, -3);
+				break;
+
+			case "heart":
+			case "sewers":
+				// Waypoint ID 80 = Kurast Bazaar (Usually the easiest access point to Sewers)
+				if (!getWaypoint(80)) { say("I don't have Kurast Bazaar WP!"); return false; }
+				
+				say("Opening portal to Sewers Level 2.");
+				Town.goToTown(3);
+				Pather.useWaypoint(80);
+				// Path: Kurast Bazaar (80) -> Sewers Lvl 1 (92) -> Sewers Lvl 2 (93)
+				Pather.moveToExit([92, 93], true);
+				
+				// Optional: Move directly to the Super Chest (Preset ID 405) holding the Heart
+				Pather.moveToPreset(me.area, 2, 405, -3, -3);
 				break;
 			case "ft": // forgotten temple
 			case "kt":
@@ -811,11 +884,26 @@ function Follower() {
 				Pather.useWaypoint(123);
 				Pather.moveToExit(124, true);
 				break;
+			case "ancients":
+			case "summit":
+				// Waypoint ID 121 = Ancients' Way
+				if (!getWaypoint(118)) { say("I don't have Ancients' Way WP!"); return false; }
+				
+				say("Opening portal to Arreat Summit.");
+				Town.goToTown(5);
+				Pather.useWaypoint(118);
+				// Path: Ancients' Way (121) -> Arreat Summit (122)
+				Pather.moveToExit(120, true);
+				
+				// Move directly to the center altar where the Ancients start (Preset ID 546)
+				Pather.moveToPreset(me.area, 2, 546, 0, 0);
+				break;
 			case "baal":
 				say("Opening portal to Baal's Throne Room.");
 				Town.goToTown(5);
 				Pather.useWaypoint(129);
 				Pather.moveToExit([130, 131], true);
+				Pather.moveToPreset(me.area, 2, 543, 0, 0);
 				break;
 			default:
 				say("No such place.");
@@ -916,7 +1004,7 @@ function Follower() {
 				}
 			}
 
-			if (leaderUnit && getDistance(me.x, me.y, leaderUnit.x, leaderUnit.y) <= 60) {
+			if (leaderUnit && getDistance(me.x, me.y, leaderUnit.x, leaderUnit.y) <= 100) {
 				if (getDistance(me.x, me.y, leaderUnit.x, leaderUnit.y) > 6) {
 					//Pather.moveToUnit(leaderUnit);
 
@@ -1019,10 +1107,18 @@ function Follower() {
 					Town.goToTown(this.checkLeaderAct(leader));
 					Town.move("portalspot");
 
-					if (!Pather.usePortal(null, leader.name)) {
+					// If this bot is Feminism, make her pause so the minions can enter first
+					if (me.name === "Feminism") {
+						say("Waiting for minions to enter first...");
+						delay(5000);
+					}
+
+					// Try to enter YOUR portal first. If it's not there, take Feminism's portal.
+					if (!Pather.usePortal(null, leader.name) && !Pather.usePortal(null, "Feminism")) {
 						break;
 					}
 
+					// Once through, they strictly wait/clear for YOU (the true leader)
 					while (!this.getLeaderUnit(Config.Leader) && !me.dead) {
 						Attack.clear(10);
 						delay(200);
@@ -1030,11 +1126,25 @@ function Follower() {
 				}
 
 				break;
-			case "2":
+case "2":
 				if (!me.inTown) {
 					delay(150);
 					say("Going to town.");
-					Pather.usePortal(null, leader.name);
+					
+					// First, try to use the leader's portal
+					if (!Pather.usePortal(null, leader.name)) {
+						// Fallback: If leader's portal doesn't exist or fails, Feminism takes over
+						if (me.name === "Feminism") {
+							say("Leader portal not found. Opening my own portal!");
+							Pather.makePortal();
+						} else {
+							// Minions wait a brief moment for Feminism's casting animation to complete
+							delay(500);
+						}
+						
+						// Everyone (including Feminism) goes through Feminism's portal
+						Pather.usePortal(null, "Feminism");
+					}
 					this.doChores();
 				}
 				else
@@ -1045,8 +1155,6 @@ function Follower() {
 						Town.move("portalspot");
 					}
 				}
-
-				break;
 			case "3":
 				if (me.inTown) {
 					this.doChores();
